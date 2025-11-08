@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Atividades</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f4f4;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 30px auto;
+    background: white;
+    border-radius: 8px;
+    display: flex;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+  }
+
+  /* Menu lateral */
+  .sidebar {
+    width: 220px;
+    background: #1b1b1b;
+    color: white;
+    border-radius: 8px 0 0 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sidebar img.avatar {
+    width: 100px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+  }
+
+  .sidebar h2 {
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .sidebar .stats {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 20px;
+    font-size: 14px;
+  }
+
+  .stats div {
+    flex: 1;
+    text-align: center;
+    border-right: 1px solid #444;
+  }
+
+  .stats div:last-child {
+    border-right: none;
+  }
+
+  .stats div strong {
+    display: block;
+    font-size: 22px;
+    margin-bottom: 4px;
+    color: #00bcd4;
+  }
+
+  .sidebar .menu {
+    background: #333;
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    color: #00bcd4;
+    font-weight: bold;
+    text-align: left;
+  }
+
+  .sidebar .profile-pic {
+    margin-top: auto;
+    width: 150px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .sidebar .profile-pic img {
+    width: 100%;
+  }
+
+  /* Conteúdo principal */
+  .main-content {
+    flex: 1;
+    padding: 25px 40px;
+  }
+
+  /* Abas */
+  .tabs {
+    display: flex;
+    border-bottom: 2px solid #ccc;
+    margin-bottom: 20px;
+  }
+
+  .tab {
+    flex: 1;
+    text-align: center;
+    padding: 12px 0;
+    cursor: pointer;
+    font-weight: 600;
+    color: #666;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+  }
+
+  .tab.active {
+    color: #222;
+    border-bottom: 3px solid #00bcd4;
+  }
+
+  /* Formulário */
+  form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px 30px;
+    background: #fafafa;
+    padding: 15px 20px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    margin-bottom: 30px;
+  }
+
+  form label {
+    font-weight: 600;
+    color: #555;
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  form input {
+    padding: 8px 12px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+
+  form input[type="number"] {
+    max-width: 150px;
+  }
+
+  form button {
+    grid-column: 1 / -1;
+    background: #00bcd4;
+    color: white;
+    border: none;
+    padding: 12px 0;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+  }
+
+  form button:hover {
+    background: #0097a7;
+  }
+
+  /* Lista de atividades */
+  .activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .activity-item {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .activity-item img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+  }
+
+  .activity-info {
+    flex: 1;
+  }
+
+  .activity-title {
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+
+  .activity-type {
+    font-style: italic;
+    color: #888;
+    margin-bottom: 8px;
+  }
+
+  .activity-stats {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+  }
+
+  .activity-stats div {
+    color: #333;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <aside class="sidebar">
+    <img src="https://i.imgur.com/sd9hR2P.png" alt="Usuário" class="avatar" />
+    <h2>Usuário_03</h2>
+    <div class="stats">
+      <div>
+        <strong>2</strong>
+        Qtd. Atividades
+      </div>
+      <div>
+        <strong>50</strong>
+        Qtd. Calorias
+      </div>
+    </div>
+    <div class="menu">Atividade</div>
+    <div class="profile-pic">
+      <img src="https://i.imgur.com/0vJJSOy.jpg" alt="Cachorro" />
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="tabs">
+      <div class="tab active" data-tab="caminhada">Caminhada</div>
+      <div class="tab" data-tab="corrida">Corrida</div>
+    </div>
+
+    <form id="atividadeForm">
+      <div>
+        <label for="tipo">Tipo da atividade</label>
+        <input type="text" id="tipo" placeholder="Ex: Caminhada" required />
+      </div>
+      <div>
+        <label for="distancia">Distância permitida</label>
+        <input type="number" id="distancia" placeholder="Ex: 1000 metros" min="0" />
+      </div>
+      <div>
+        <label for="duracao">Duração da atividade</label>
+        <input type="number" id="duracao" placeholder="Ex: 120 min" min="0" />
+      </div>
+      <div>
+        <label for="calorias">Quantidade de calorias</label>
+        <input type="number" id="calorias" placeholder="Ex: 300" min="0" />
+      </div>
+      <button type="submit">Criar atividade</button>
+    </form>
+
+    <section>
+      <h3>Suas Atividades</h3>
+      <div id="atividadeLista" class="activity-list">
+        <article class="activity-item">
+          <img src="https://i.imgur.com/sd9hR2P.png" alt="Usuário_03" />
+          <div class="activity-info">
+            <div class="activity-title">Usuário_03</div>
+            <div class="activity-type">Caminhada</div>
+            <div class="activity-stats">
+              <div>5 km Distância</div>
+              <div>50 min Duração</div>
+              <div>350 Calorias</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="activity-item">
+          <img src="https://i.imgur.com/sd9hR2P.png" alt="Usuário_03" />
+          <div class="activity-info">
+            <div class="activity-title">Usuário_03</div>
+            <div class="activity-type">Corrida</div>
+            <div class="activity-stats">
+              <div>3 km Distância</div>
+              <div>50 min Duração</div>
+              <div>350 Calorias</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+
+  const tabs = document.querySelectorAll('.tab');
+  const tipoInput = document.getElementById('tipo');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+ 
+      tipoInput.value = tab.dataset.tab.charAt(0).toUpperCase() + tab.dataset.tab.slice(1);
+    });
+  });
+
+  const form = document.getElementById('atividadeForm');
+  const lista = document.getElementById('atividadeLista');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const tipo = tipoInput.value || 'Caminhada';
+    const distancia = document.getElementById('distancia').value || '0';
+    const duracao = document.getElementById('duracao').value || '0';
+    const calorias = document.getElementById('calorias').value || '0';
+
+    const item = document.createElement('article');
+    item.className = 'activity-item';
+    item.innerHTML = `
+      <img src="https://i.imgur.com/sd9hR2P.png" alt="Usuário_03" />
+      <div class="activity-info">
+        <div class="activity-title">Usuário_03</div>
+        <div class="activity-type">${tipo}</div>
+        <div class="activity-stats">
+          <div>${distancia} km Distância</div>
+          <div>${duracao} min Duração</div>
+          <div>${calorias} Calorias</div>
+        </div>
+      </div>
+    `;
+
+    lista.appendChild(item);
+
+
+    form.reset();
+    tipoInput.value = tabs[0].dataset.tab.charAt(0).toUpperCase() + tabs[0].dataset.tab.slice(1);
+  });
+
+
+  tipoInput.value = tabs[0].dataset.tab.charAt(0).toUpperCase() + tabs[0].dataset.tab.slice(1);
+</script>
+
+</body>
+</html>
